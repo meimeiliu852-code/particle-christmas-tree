@@ -1,0 +1,13 @@
+/*
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+/vendor/*.mjs
+  Content-Type: text/javascript
+/vendor/wasm/*.wasm
+  Content-Type: application/wasm
+/Fantasy-on-Jupiter.mp3
+  Content-Type: audio/mpeg
+/social-card.jpg
+  Content-Type: image/jpeg

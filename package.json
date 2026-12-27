@@ -1,0 +1,23 @@
+{
+  "name": "merry-christmas-particles",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/preview.mjs",
+    "build": "node scripts/site.mjs",
+    "offline": "node scripts/offline.mjs",
+    "test": "node scripts/offline.mjs && node tests/check.mjs && node tests/session.mjs",
+    "finish": "node scripts/finish.mjs"
+  },
+  "description": "An interactive 360-degree particle Christmas tree and private memory galaxy with hand gestures, original score and offline playback.",
+  "license": "MIT",
+  "homepage": "https://meimeiliu852-code.github.io/particle-christmas-tree/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meimeiliu852-code/particle-christmas-tree.git"
+  }
+}

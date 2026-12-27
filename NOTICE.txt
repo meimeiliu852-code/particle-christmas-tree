@@ -1,0 +1,10 @@
+Merry Christmas
+MediaPipe Tasks Vision 0.10.22-rc.20250304, Copyright Google LLC, Apache License 2.0.
+Source: https://github.com/google-ai-edge/mediapipe
+Hand Landmarker float16 model, Google MediaPipe
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+The Apache license is included under vendor/. The local Cormorant Garamond font subset is distributed under the SIL Open Font
+License. See fonts/ for individual licenses.
+
+Fantasy on Jupiter — original composition supplied by the project owner for this website.
+Used with the owner's permission. No third-party license is asserted for this track.

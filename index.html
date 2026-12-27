@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; worker-src 'self'; media-src 'self' blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Merry Christmas</title>
+<meta name="description" content="一道 S 形星光生成圣诞树，张开手把它变成星河。捏合查看星河中的照片、动图与视频。">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="张开手，看看圣诞树变成星河。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Merry Christmas">
+<meta property="og:url" content="https://meimeiliu852-code.github.io/particle-christmas-tree/">
+<meta property="og:image" content="https://meimeiliu852-code.github.io/particle-christmas-tree/social-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A golden particle Christmas tree in a black night sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merry Christmas">
+<meta name="twitter:description" content="A little universe for the people you love. Turn your shared photos into stars in a hand-controlled galaxy.">
+<meta name="twitter:image" content="https://meimeiliu852-code.github.io/particle-christmas-tree/social-card.jpg">
+<link rel="icon" href="./icon.svg">
+<link rel="preload" href="./fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./album.css">
+<script type="module" src="./main.js"></script>
+</head>
+<body class="opening pending">
+<div id="sound-entry" role="button" tabindex="0" aria-label="开启钟声与圣诞树"><canvas id="entry-canvas" aria-hidden="true"></canvas></div>
+<style>
+#sound-entry{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#000;cursor:pointer;outline:none;opacity:1;transition:opacity .5s ease}
+#sound-entry.leaving{opacity:0;pointer-events:none}
+#entry-canvas{display:block;width:100%;height:100%;visibility:visible!important}
+</style>
+<main id="stage" aria-label="互动粒子圣诞树">
+<img id="poster" src="./tree.webp" alt="圣诞树" fetchpriority="low">
+<canvas id="sky"></canvas><canvas id="particles"></canvas><canvas id="lights"></canvas>
+<div id="memories"><div id="pointer" hidden aria-hidden="true"></div></div>
+</main>
+<div id="greeting">
+<h1><span class="merry">Merry</span> <span class="christmas">Christmas</span></h1>
+</div>
+<header id="bar">
+<div class="tools">
+<button id="share" hidden aria-label="分享网站，不含照片" title="分享网站，不含照片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button>
+<button id="hints" aria-label="显示文字提示" aria-pressed="false" aria-keyshortcuts="H">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path class="slash" d="M4 3.5 20 20.5"/></svg>
+</button>
+<button id="help" aria-label="玩法说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3v.2"/></svg></button>
+</div>
+</header>
+<aside id="monitor" hidden aria-label="手势识别">
+  <svg class="palm-guide" viewBox="0 0 48 52" aria-hidden="true">
+    <path d="M14 26V10a3 3 0 0 1 6 0v12V6a3 3 0 0 1 6 0v16V9a3 3 0 0 1 6 0v14-9a3 3 0 0 1 6 0v17c0 9-5 15-12 15-6 0-9-2-13-8L5 26c-2-4 2-7 5-4l4 4Z"/>
+  </svg>
+  <canvas id="skeleton" width="384" height="288" aria-hidden="true"></canvas>
+  <div class="readout"><i></i><span id="tracking" role="status"></span></div>
+</aside>
+<button id="skip"><span>直接看树</span><svg viewBox="0 0 24 24"><path d="m6 5 8 7-8 7m12-14v14"/></svg></button>
+<div id="base">
+<div id="instruction">拖动旋转 · 双击切换场景</div>
+<nav aria-label="互动工具">
+<button id="photos"><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.7"/><path d="m4 19 6-6 3 3 4-5 4 5"/></svg><span>添加影像</span></button>
+<button id="mode"><svg viewBox="0 0 24 24"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1Q19 5 23 5Q19 5 19 9Q19 5 15 5Q19 5 19 1Z"/></svg><span>散为星河</span></button>
+<button id="hand" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7.5 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8a7.5 7.5 0 0 1-7.5 7.5c-3.3 0-5.1-1.9-6.6-4.8l-3-6a1.7 1.7 0 0 1 3-1.6l2.1 3.2Z"/></svg><span>开启手势</span></button>
+<button id="replay" aria-label="重播开场"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9a8.4 8.4 0 1 1-.1 6"/></svg></button>
+</nav>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+<button class="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+<h2 id="guide-title">怎么选中一颗光点？</h2>
+<p>先点底栏相册添加照片、动图或视频，再点手掌图标允许使用摄像头。左右手都可以，请让手腕和指尖完整入镜。</p>
+<dl>
+<dt>五指张开</dt><dd>圣诞树散成星河，彩色光点代表你的影像。</dd>
+<dt>食指瞄准</dt><dd>拇指分开，收起其余三指。白圈跟着食指移动，靠近光点会吸附并变金。</dd>
+<dt>另一手捏合</dt><dd>右手食指指住金圈，左手拇指和食指轻捏一下，其他三指自然伸开。松开后继续看，再捏一下返回星河。左右手可互换。</dd>
+<dt>单手查看</dt><dd>只用一只手时，瞄准后用同一只手捏住查看，松开收回。</dd>
+<dt>移动单手</dt><dd>张掌移动旋转星河，握拳移动旋转树。瞄准时暂停旋转。</dd>
+<dt>双掌张开</dt><dd>两手拉开放大星河，靠近缩小。</dd>
+<dt>回到树形</dt><dd>先退出查看，只留一只手入镜。张开手掌稍停，再握拳保持约 0.65 秒。</dd>
+</dl>
+<p>鼠标或触屏可拖动旋转、双击切换场景、滚轮或双指缩放。点眼睛图标或按 H 切换提示。也可直接在相册里点开查看。</p>
+<small>摄像头和相册只在本机处理。刷新或关闭网页后，导入的内容会清空。</small>
+<button id="understood">知道了</button>
+</dialog>
+<a id="recovery" href="?retry=1#canvas">重新加载互动版</a>
+<div id="toast" role="status"></div>
+<noscript>请开启 JavaScript 来查看互动圣诞树。</noscript>
+<audio id="bgm" src="./Fantasy-on-Jupiter.mp3" loop preload="auto" playsinline hidden aria-hidden="true"></audio>
+</body></html>
