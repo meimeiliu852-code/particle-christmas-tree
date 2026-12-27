@@ -66,18 +66,23 @@ function setupEntryArt(screen){
   }
 }
 const closeEntry=soundEntry?setupEntryArt(soundEntry):()=>{}
-function playBgm(){if(bgm){const pending=bgm.play();if(pending)pending.catch(()=>{})}}
-function enterWithSound(){
+let entryStarting=false
+function playBgm(){if(bgm){const pending=bgm.play();if(pending)pending.catch(()=>{});return pending}}
+function revealOpening(){
   if(!awaitingEntry)return
   awaitingEntry=false
-  if(bgm){
-    bgm.muted=false
-    bgm.volume=1
-    bgm.currentTime=0
-    bgmStarted=true
-    playBgm()
-  }
   closeEntry()
+}
+function enterWithSound(){
+  if(!awaitingEntry||entryStarting)return
+  entryStarting=true
+  if(!bgm)return revealOpening()
+  bgm.muted=false;bgm.volume=1;bgm.currentTime=0;bgmStarted=true
+  let request
+  try{request=bgm.play()}catch{return revealOpening()}
+  // Hold the golden line until real playback starts, even on a slow network.
+  if(request&&typeof request.then==='function')request.then(revealOpening,revealOpening)
+  else revealOpening()
 }
 if(soundEntry){
   soundEntry.addEventListener('click',enterWithSound)

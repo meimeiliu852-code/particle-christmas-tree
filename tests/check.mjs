@@ -30,6 +30,7 @@ assert.ok(snowCount>=12400,'Snow density must not be reduced')
 assert.ok(softModulo>=120,'Soft snow halos must stay restrained')
 assert.ok(hazeCount>=5400,'Crisp snow haze particle count regressed')
 assert.ok(sceneSource.includes('const sourceEnd=cloud.length'),'Tree detail particle pass missing')
+assert.ok(mainSource.includes('Hold the golden line until real playback starts'),'Score and tree start must wait for real audio playback')
 const pageHtml=readFileSync('index.html','utf8')
 const sharedDemo='https://meimeiliu852-code.github.io/particle-christmas-tree/'
 assert.equal((pageHtml.match(/https?:\/\//g)||[]).length,3,'Only canonical social meta uses the public URL')
